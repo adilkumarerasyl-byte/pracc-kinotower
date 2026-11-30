@@ -12,3 +12,9 @@
         <p>Страны</p>
     </a>
 </li>
+<li class="nav-item">
+    <a href="{{ route('admin.categories.index') }}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+        <i class="nav-icon fas fa-tags"></i>
+        <p>Жанры</p>
+    </a>
+</li>
