@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryFilmController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FilmController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -33,5 +34,10 @@ Route::name('admin.')->group(function () {
         Route::resource('films', FilmController::class);
         Route::resource('films.categories', CategoryFilmController::class)
             ->only(['index', 'create', 'store', 'destroy']);
+
+        Route::get('users', [UserController::class, 'index'])->name('users.index');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+        Route::post('users/{id}/restore', [UserController::class, 'restore'])->name('users.restore');
+        Route::patch('users/{id}/restore', [UserController::class, 'restore'])->name('users.restore.patch');
     });
 });
