@@ -4,6 +4,9 @@
 @section('header', $film->name)
 
 @section('header-actions')
+    <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-secondary">
+        <i class="fas fa-tags"></i> Жанры фильма
+    </a>
     <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-info">
         <i class="fas fa-pen"></i> Редактировать
     </a>

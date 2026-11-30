@@ -96,6 +96,9 @@
                             <a href="{{ route('admin.films.show', $film) }}" class="btn btn-sm btn-secondary" title="Просмотр">
                                 <i class="fas fa-eye"></i>
                             </a>
+                            <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-sm btn-warning" title="Жанры фильма">
+                                <i class="fas fa-tags"></i>
+                            </a>
                             <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-sm btn-info" title="Редактировать">
                                 <i class="fas fa-pen"></i>
                             </a>
