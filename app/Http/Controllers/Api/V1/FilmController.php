@@ -24,19 +24,20 @@ class FilmController extends Controller
             $sortDir = 'asc';
         }
 
-        $category = $request->query('category');
-        $country = $request->query('country');
+        // 0 (the default per spec) means "no filter".
+        $category = (int) $request->query('category', 0);
+        $country = (int) $request->query('country', 0);
         $search = $request->query('search');
 
         $query = Film::query()
             ->with(['country', 'categories'])
             ->withCount(['reviews as review_count' => fn ($q) => $q->where('is_approved', 1)])
             ->withAvg('ratings as rating_avg', 'ball')
-            ->when($category !== null && $category !== '', function ($q) use ($category) {
-                $q->whereHas('categories', fn ($c) => $c->where('categories.id', (int) $category));
+            ->when($category > 0, function ($q) use ($category) {
+                $q->whereHas('categories', fn ($c) => $c->where('categories.id', $category));
             })
-            ->when($country !== null && $country !== '', function ($q) use ($country) {
-                $q->where('country_id', (int) $country);
+            ->when($country > 0, function ($q) use ($country) {
+                $q->where('country_id', $country);
             })
             ->when($search !== null && $search !== '', function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%");
@@ -49,6 +50,7 @@ class FilmController extends Controller
         } else {
             $query->orderBy('name', $sortDir);
         }
+        $query->orderBy('films.id');
 
         $total = (clone $query)->count();
 
@@ -61,7 +63,8 @@ class FilmController extends Controller
 
         return response()->json([
             'page' => $page,
-            'size' => $size,
+            // Actual page size: less than or equal to the requested size.
+            'size' => $films->count(),
             'total' => $total,
             'films' => $films,
         ]);

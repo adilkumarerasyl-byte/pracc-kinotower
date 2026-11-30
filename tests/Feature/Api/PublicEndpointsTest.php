@@ -52,7 +52,7 @@ class PublicEndpointsTest extends TestCase
         $response->assertOk()
             ->assertJson([
                 'page' => 1,
-                'size' => 10,
+                'size' => 2,
                 'total' => 2,
             ])
             ->assertJsonPath('films.0.name', 'Alpha Film')
@@ -102,6 +102,17 @@ class PublicEndpointsTest extends TestCase
             ->assertOk()
             ->assertJsonPath('total', 1)
             ->assertJsonPath('films.0.id', $film2->id);
+
+        // category=0 / country=0 are the spec defaults and mean "no filter"
+        $this->getJson('/api/v1/films?category=0&country=0')
+            ->assertOk()
+            ->assertJsonPath('total', 2);
+
+        // Page beyond the end: empty list, actual size 0
+        $this->getJson('/api/v1/films?page=5&size=10')
+            ->assertOk()
+            ->assertJson(['page' => 5, 'size' => 0, 'total' => 2])
+            ->assertJsonCount(0, 'films');
     }
 
     public function test_get_single_film_and_404(): void
