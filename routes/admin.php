@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryFilmController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FilmController;
+use App\Http\Controllers\Admin\RatingFilmController;
 use App\Http\Controllers\Admin\ReviewFilmController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -45,5 +46,8 @@ Route::name('admin.')->group(function () {
         Route::post('reviews/{review}/approved', [ReviewFilmController::class, 'approved'])->name('reviews.approved');
         Route::patch('reviews/{review}/approved', [ReviewFilmController::class, 'approved'])->name('reviews.approved.patch');
         Route::delete('reviews/{review}', [ReviewFilmController::class, 'destroy'])->name('reviews.destroy');
+
+        Route::get('ratings', [RatingFilmController::class, 'index'])->name('ratings.index');
+        Route::delete('ratings/{rating}', [RatingFilmController::class, 'destroy'])->name('ratings.destroy');
     });
 });
