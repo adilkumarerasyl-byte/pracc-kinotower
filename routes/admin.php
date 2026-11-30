@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FilmController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,5 +29,6 @@ Route::name('admin.')->group(function () {
 
         Route::resource('countries', CountryController::class)->except(['show']);
         Route::resource('categories', CategoryController::class)->except(['show']);
+        Route::resource('films', FilmController::class);
     });
 });

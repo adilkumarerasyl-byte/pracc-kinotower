@@ -5,6 +5,14 @@
     </a>
 </li>
 
+<li class="nav-header">КОНТЕНТ</li>
+<li class="nav-item">
+    <a href="{{ route('admin.films.index') }}" class="nav-link {{ request()->routeIs('admin.films.*') ? 'active' : '' }}">
+        <i class="nav-icon fas fa-film"></i>
+        <p>Фильмы</p>
+    </a>
+</li>
+
 <li class="nav-header">СПРАВОЧНИКИ</li>
 <li class="nav-item">
     <a href="{{ route('admin.countries.index') }}" class="nav-link {{ request()->routeIs('admin.countries.*') ? 'active' : '' }}">
