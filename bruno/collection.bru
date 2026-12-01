@@ -6,6 +6,20 @@ headers {
   Accept: application/json
 }
 
+vars:pre-request {
+  baseUrl: http://127.0.0.1:8000/api/v1
+  password: secret123
+}
+
+script:pre-request {
+  if (!bru.getEnvVar("baseUrl") && !bru.getVar("baseUrl")) {
+    bru.setVar("baseUrl", "http://127.0.0.1:8000/api/v1");
+  }
+  if (!bru.getEnvVar("password") && !bru.getVar("password")) {
+    bru.setVar("password", "secret123");
+  }
+}
+
 docs {
   # Kinotower REST API v1
 
