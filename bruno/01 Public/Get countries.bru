@@ -1,0 +1,19 @@
+meta {
+  name: Get countries
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/countries
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 OK", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.countries).to.be.an("array");
+    expect(res.body.countries[0]).to.have.keys("id", "name", "filmCount");
+  });
+}

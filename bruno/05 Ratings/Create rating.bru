@@ -1,0 +1,34 @@
+meta {
+  name: Create rating
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/ratings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "film_id": {{filmId}},
+    "ball": 5
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("ratingId", res.body.id);
+}
+
+tests {
+  test("201 Created", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body).to.have.keys("id", "film", "score", "created_at");
+    expect(res.body.score).to.equal(5);
+  });
+}

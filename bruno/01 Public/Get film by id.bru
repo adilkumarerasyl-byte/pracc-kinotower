@@ -1,0 +1,20 @@
+meta {
+  name: Get film by id
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/films/{{filmId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 OK", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.id).to.equal(Number(bru.getVar("filmId")));
+    expect(res.body.country).to.have.keys("id", "name");
+    expect(res.body.categories).to.be.an("array");
+  });
+}

@@ -28,13 +28,25 @@ return Application::configure(basePath: dirname(__DIR__))
             SubstituteBindings::class,
         ]);
 
-        // Unauthenticated admin -> admin login page (API requests get JSON 401).
-        $middleware->redirectGuestsTo(
-            fn (Request $request) => $request->is('admin', 'admin/*') ? route('admin.login') : null
-        );
+        // Unauthenticated requests -> appropriate login page (API requests get JSON 401).
+        $middleware->redirectGuestsTo(function (Request $request) {
+            if ($request->is('admin', 'admin/*')) {
+                return route('admin.login');
+            }
 
-        // Already authenticated admin visiting guest pages -> dashboard.
-        $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return null;
+            }
+
+            return route('login');
+        });
+
+        // Already authenticated users visiting guest pages -> respective home page.
+        $middleware->redirectUsersTo(
+            fn (Request $request) => $request->is('admin', 'admin/*')
+                ? route('admin.dashboard')
+                : route('profile')
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

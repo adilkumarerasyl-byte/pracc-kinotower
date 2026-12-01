@@ -1,0 +1,21 @@
+meta {
+  name: Signout - old token is revoked
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/users/{{userId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("401 after signout", function () {
+    expect(res.status).to.equal(401);
+  });
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Create rating - score exist
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/ratings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "film_id": {{filmId}},
+    "ball": 4
+  }
+}
+
+tests {
+  test("401 Score exist", function () {
+    expect(res.status).to.equal(401);
+    expect(res.body).to.eql({ status: "invalid", message: "Score exist" });
+  });
+}

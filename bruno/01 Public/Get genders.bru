@@ -1,0 +1,24 @@
+meta {
+  name: Get genders
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/genders
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.body.genders && res.body.genders.length) {
+    bru.setVar("genderId", res.body.genders[0].id);
+  }
+}
+
+tests {
+  test("200 OK", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.genders[0]).to.have.keys("id", "name");
+  });
+}

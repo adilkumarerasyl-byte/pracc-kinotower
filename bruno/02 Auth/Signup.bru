@@ -1,0 +1,43 @@
+meta {
+  name: Signup
+  type: http
+  seq: 1
+}
+
+post {
+  url: auth/signup
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "fio": "Ivanov Ivan",
+    "email": "{{email}}",
+    "password": "{{password}}",
+    "birthday": "2006-04-15",
+    "gender_id": {{genderId}}
+  }
+}
+
+script:pre-request {
+  // Unique email for every run.
+  bru.setVar("email", "ivanov" + Date.now() + "@ivan.kz");
+  if (!bru.getVar("genderId")) bru.setVar("genderId", 1);
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("token", res.body.token);
+    bru.setVar("userId", res.body.id);
+  }
+}
+
+tests {
+  test("201 Created", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.status).to.equal("success");
+    expect(res.body.token).to.be.a("string").and.not.empty;
+    expect(res.body.fio).to.equal("Ivanov Ivan");
+  });
+}

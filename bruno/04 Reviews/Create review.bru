@@ -1,0 +1,35 @@
+meta {
+  name: Create review
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/reviews
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "film_id": {{filmId}},
+    "message": "Very Good!"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("reviewId", res.body.id);
+}
+
+tests {
+  test("201 Created, not approved", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body).to.have.keys("id", "film", "message", "is_approved", "created_at");
+    expect(res.body.film.id).to.equal(Number(bru.getVar("filmId")));
+    expect(res.body.is_approved).to.equal(0);
+  });
+}

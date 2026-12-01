@@ -1,0 +1,28 @@
+meta {
+  name: Signup - validation error
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/signup
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "fio": "I",
+    "email": "{{email}}",
+    "password": "123",
+    "birthday": "not-a-date",
+    "gender_id": 999
+  }
+}
+
+tests {
+  test("422 with errors for every field", function () {
+    expect(res.status).to.equal(422);
+    expect(res.body.errors).to.include.keys("fio", "email", "password", "birthday", "gender_id");
+  });
+}

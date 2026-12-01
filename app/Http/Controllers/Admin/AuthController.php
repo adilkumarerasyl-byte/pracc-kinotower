@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,6 +17,43 @@ class AuthController extends Controller
     public function index(): View
     {
         return view('admin.auth.login');
+    }
+
+    /**
+     * Show the admin registration form.
+     */
+    public function showRegister(): View
+    {
+        return view('admin.auth.register');
+    }
+
+    /**
+     * Register a new admin and authenticate them.
+     */
+    public function register(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:100'],
+            'email' => ['required', 'string', 'email', 'max:100', 'unique:admins,email'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ], [], [
+            'name' => 'Имя',
+            'email' => 'Email',
+            'password' => 'Пароль',
+        ]);
+
+        $admin = Admin::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+        ]);
+
+        Auth::guard('admin')->login($admin);
+        $request->session()->regenerate();
+
+        return redirect()
+            ->route('admin.dashboard')
+            ->with('success', 'Регистрация администратора прошла успешно.');
     }
 
     /**

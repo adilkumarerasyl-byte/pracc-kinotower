@@ -1,0 +1,21 @@
+meta {
+  name: Delete review
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/users/{{userId}}/reviews/{{reviewId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("204 No Content", function () {
+    expect(res.status).to.equal(204);
+  });
+}

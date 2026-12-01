@@ -118,4 +118,28 @@ class AdminPanelTest extends TestCase
         $this->delete("/admin/ratings/{$rating->id}")->assertRedirect();
         $this->assertDatabaseMissing('ratings', ['id' => $rating->id]);
     }
+
+    public function test_admin_registration_flow(): void
+    {
+        $this->get('/admin/register')->assertOk()->assertSee('Регистрация нового администратора');
+
+        $this->post('/admin/register', [
+            'name' => 'Новый Админ',
+            'email' => 'newadmin@kinotower.loc',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+        ])->assertRedirect('/admin');
+
+        $admin = Admin::where('email', 'newadmin@kinotower.loc')->firstOrFail();
+        $this->assertAuthenticatedAs($admin, 'admin');
+
+        // Duplicate email validation
+        $this->post('/admin/logout');
+        $this->post('/admin/register', [
+            'name' => 'Дубль',
+            'email' => 'newadmin@kinotower.loc',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+        ])->assertSessionHasErrors('email');
+    }
 }

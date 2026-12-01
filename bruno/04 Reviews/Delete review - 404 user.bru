@@ -1,0 +1,22 @@
+meta {
+  name: Delete review - 404 user
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/users/999999/reviews/{{reviewId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("404 User not found", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body).to.eql({ message: "User not found" });
+  });
+}

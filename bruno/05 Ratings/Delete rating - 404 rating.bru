@@ -1,0 +1,22 @@
+meta {
+  name: Delete rating - 404 rating
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/users/{{userId}}/ratings/999999
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("404 Rating not found", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body).to.eql({ message: "Rating not found" });
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Get films - filter by country
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/films?country={{countryId}}
+  body: none
+  auth: none
+}
+
+params:query {
+  country: {{countryId}}
+}
+
+script:pre-request {
+  // countryId is saved by "Get countries"; fall back to 1.
+  if (!bru.getVar("countryId")) bru.setVar("countryId", 1);
+}
+
+tests {
+  test("200 OK, all films from the country", function () {
+    expect(res.status).to.equal(200);
+    const id = Number(bru.getVar("countryId"));
+    res.body.films.forEach(f => expect(f.country.id).to.equal(id));
+  });
+}

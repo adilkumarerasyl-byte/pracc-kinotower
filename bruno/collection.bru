@@ -1,0 +1,19 @@
+meta {
+  name: Kinotower REST API v1
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  # Kinotower REST API v1
+
+  1. Запустите сервер: `php artisan serve` (http://127.0.0.1:8000).
+  2. Выберите окружение **Local** (справа вверху).
+  3. Запустите всю коллекцию (Run Collection) — запросы выполняются по порядку:
+     регистрация сохраняет `token` и `userId`, список фильмов сохраняет `filmId`,
+     создание отзыва/оценки сохраняет `reviewId`/`ratingId`.
+
+  Закрытые эндпоинты используют `Authorization: Bearer {{token}}`.
+}

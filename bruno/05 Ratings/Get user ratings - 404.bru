@@ -1,0 +1,22 @@
+meta {
+  name: Get user ratings - 404
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/users/999999/ratings
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("404 User not found", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body).to.eql({ message: "User not found" });
+  });
+}

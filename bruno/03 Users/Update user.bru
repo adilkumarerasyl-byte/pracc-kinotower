@@ -1,0 +1,31 @@
+meta {
+  name: Update user
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "fio": "Petrov Petr",
+    "email": "{{email}}",
+    "birthday": "2005-03-10",
+    "gender_id": {{genderId}}
+  }
+}
+
+tests {
+  test("200 success", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body).to.eql({ status: "success" });
+  });
+}

@@ -1,0 +1,18 @@
+meta {
+  name: Get film by id - 404
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/films/999999
+  body: none
+  auth: none
+}
+
+tests {
+  test("404 Film not found", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body).to.eql({ message: "Film not found" });
+  });
+}
