@@ -95,7 +95,7 @@ class FilmController extends Controller
             'duration' => ['required', 'integer', 'min:1', 'max:65535'],
             'year_of_issue' => ['required', 'integer', 'min:1901', 'max:'.(now()->year + 10)],
             'age' => ['required', 'integer', 'min:0', 'max:21'],
-            'link_img' => ['nullable', 'url', 'max:255'],
+            'link_img' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/|\/)/i'],
             'link_kinopoisk' => ['nullable', 'url', 'max:255'],
             'link_video' => ['required', 'url', 'max:255'],
         ], [], [
